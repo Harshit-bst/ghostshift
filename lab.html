@@ -1,41 +1,116 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GhostShift · Extension lab</title><link rel="icon" href="ghost.svg"><link rel="stylesheet" href="style.css">
-<script defer src="lab.js"></script></head>
-<body class="lab">
-<header><div class="wrap bar"><div class="brand"><img src="ghost.svg" width="34" alt="">GhostShift</div>
-<div class="end"><a href="index.html">Back to studio</a></div></div></header>
-<main class="wrap">
-<div class="title"><div><div class="eyebrow">Extension lab</div><h1>Can your workflow survive a redesign?</h1></div></div>
-<section class="grid">
-<article class="card" id="left">
-<div class="banner"><div class="company"><span class="spark">✳</span> Nova</div><strong>New team member</strong></div>
-<form id="practice" autocomplete="off">
-<div><label for="full">Full name</label><input id="full" name="fullName" placeholder="e.g. Maya Shah" required></div>
-<div><label for="mail">Work email</label><input type="email" id="mail" name="email" placeholder="e.g. maya@example.test" required></div>
-<div id="second" hidden><label for="another">Work email</label><input id="another" type="email" name="alternate"></div>
-<div><label for="dept">Department</label><select id="dept" name="team" required><option value="">Choose team</option><option>Engineering</option><option>Design</option><option>Marketing</option><option>Operations</option><option>Support</option></select></div>
-<div><label for="location">Location</label><select id="location" name="office" required><option value="">Choose office</option><option>Bengaluru</option><option>Mumbai</option><option>Pune</option><option>Remote</option></select></div>
-<div><label for="start">Start date</label><input type="date" id="start" name="start" required></div>
-<button type="reset">Clear form</button>
-</form>
-</article>
-<article class="card">
-<div class="line cap"><h2>Try a real Chrome connection</h2></div>
-<div class="pad">
-<p>Open this page in Chrome with the <a href="https://github.com/Harshit-bst/ghostshift/releases/latest" target="_blank" rel="noopener noreferrer">unpacked extension</a> installed. This page has no backend or submit action. Use only synthetic data.</p>
-<h3>1. Attach and record</h3>
-<p>Click the GhostShift toolbar icon. In its new window, select Record new. Return here, type a full name and email, then stop recording in the extension.</p>
-<h3>2. Bring in the sample</h3>
-<p>In the extension, open Data → Sample CSV, then import the downloaded file. Clear this form. Review the run, confirm one row and watch it appear here.</p>
-<h3>3. Change the page</h3>
-<p>Pick a challenge, then review again. Change it after review to test the final check.</p>
-<div class="group" id="challenges"><button data-state="original" aria-pressed="true">Original</button><button data-state="rename">New ID</button><button data-state="duplicate">Two labels</button></div>
-<p class="callout" id="explain" role="status">Baseline · One email field with its original identifier.</p>
-</div>
-</article>
-</section>
-</main>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>GhostShift · Extension lab</title>
+    <link rel="icon" href="ghost.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="lab.js"></script>
+  </head>
+  <body class="lab">
+    <header>
+      <div class="wrap bar">
+        <div class="brand"><img src="ghost.svg" width="34" alt="" />GhostShift</div>
+        <div class="end"><a href="index.html">Back to studio</a></div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="title">
+        <div>
+          <div class="eyebrow">Extension lab</div>
+          <h1>Can your workflow survive a redesign?</h1>
+        </div>
+      </div>
+      <section class="grid">
+        <article class="card" id="left">
+          <div class="banner">
+            <div class="company"><span class="spark">✳</span> Nova</div>
+            <strong>New team member</strong>
+          </div>
+          <form id="practice" autocomplete="off">
+            <div>
+              <label for="full">Full name</label
+              ><input id="full" name="fullName" placeholder="e.g. Maya Shah" required />
+            </div>
+            <div>
+              <label for="mail">Work email</label
+              ><input
+                type="email"
+                id="mail"
+                name="email"
+                placeholder="e.g. maya@example.test"
+                required
+              />
+            </div>
+            <div id="second" hidden>
+              <label for="another">Work email</label
+              ><input id="another" type="email" name="alternate" />
+            </div>
+            <div>
+              <label for="dept">Department</label
+              ><select id="dept" name="team" required>
+                <option value="">Choose team</option>
+                <option>Engineering</option>
+                <option>Design</option>
+                <option>Marketing</option>
+                <option>Operations</option>
+                <option>Support</option>
+              </select>
+            </div>
+            <div>
+              <label for="location">Location</label
+              ><select id="location" name="office" required>
+                <option value="">Choose office</option>
+                <option>Bengaluru</option>
+                <option>Mumbai</option>
+                <option>Pune</option>
+                <option>Remote</option>
+              </select>
+            </div>
+            <div>
+              <label for="start">Start date</label
+              ><input type="date" id="start" name="start" required />
+            </div>
+            <button type="reset">Clear form</button>
+          </form>
+        </article>
+        <article class="card">
+          <div class="line cap"><h2>Try a real Chrome connection</h2></div>
+          <div class="pad">
+            <p>
+              Open this page in Chrome with the
+              <a
+                href="https://github.com/Harshit-bst/ghostshift/releases/latest"
+                target="_blank"
+                rel="noopener noreferrer"
+                >unpacked extension</a
+              >
+              installed. This page has no backend or submit action. Use only synthetic data.
+            </p>
+            <h3>1. Attach and record</h3>
+            <p>
+              Click the GhostShift toolbar icon. In its new window, select Record new. Return here, type
+              a full name and email, then stop recording in the extension.
+            </p>
+            <h3>2. Bring in the sample</h3>
+            <p>
+              In the extension, open Data → Sample CSV, then import the downloaded file. Clear this
+              form. Review the run, confirm one row and watch it appear here.
+            </p>
+            <h3>3. Change the page</h3>
+            <p>Pick a challenge, then review again. Change it after review to test the final check.</p>
+            <div class="group" id="challenges">
+              <button data-state="original" aria-pressed="true">Original</button
+              ><button data-state="rename">New ID</button
+              ><button data-state="duplicate">Two labels</button>
+            </div>
+            <p class="callout" id="explain" role="status">
+              Baseline · One email field with its original identifier.
+            </p>
+          </div>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
