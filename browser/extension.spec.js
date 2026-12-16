@@ -16,6 +16,7 @@ test('unpacked extension: record, recheck identity, explicitly fill one row, sto
   const ctx=await chromium.launchPersistentContext(path.join(dir,'profile'),{channel:'chromium',
     args:['--disable-extensions-except='+copy,'--load-extension='+copy]});
   try {
+    ctx.setDefaultTimeout(4500);
     const worker=ctx.serviceWorkers()[0] || await ctx.waitForEvent('serviceworker');
     const target=ctx.pages()[0];
     await target.goto('http://127.0.0.1:4179/');

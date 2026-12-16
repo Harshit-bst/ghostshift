@@ -55,13 +55,20 @@
       const input = document.createElement(f.kind === 'textarea' ? 'textarea':'input');
       if (f.kind !== 'textarea') {
         input.type = f.kind;
-        for (const k of ['min','max','step','pattern','multiple']) input[k]=f[k];
+        for (const k of ['min','max','step','pattern','multiple']) if (f[k]) input[k]=f[k];
       }
       input.required = f.required;
       input.value = raw;
       if (input.value !== raw || !input.validity.valid) return {error:'Invalid ' + f.kind + ' value'};
     }
     return {value};
+  }
+
+  // Chrome can reorder object keys when crossing the isolated-world boundary.
+  function sameField(current,reviewed) {
+    return reviewed && Object.keys(current).every(k=>
+      k === 'options' ? JSON.stringify(current.options)===JSON.stringify(reviewed.options) :
+        current[k]===reviewed[k]);
   }
 
   function dispatch(op, payload = {}, scope = document) {
@@ -88,7 +95,7 @@
         const {steps,values,expected} = payload;
         const fields = scan(scope);
         const bindings = GS.bind(steps,fields,steps.map(s=>s.column));
-        if (bindings.some((m,i)=>m.error || JSON.stringify(m.field)!==JSON.stringify(expected[i])))
+        if (bindings.some((m,i)=>m.error || !sameField(m.field,expected[i])))
           throw new Error('The form changed. Review it again.');
         const elements = [...scope.querySelectorAll('input,select,textarea')];
         const changes = bindings.map(({field},i) => {
