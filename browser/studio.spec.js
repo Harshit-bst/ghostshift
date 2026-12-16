@@ -73,3 +73,12 @@ test('narrow display and escaped data',async({page:p})=>{
   await expect(p.locator('tbody')).toContainText('<b>literal</b>');
   await expect(p.locator('tbody b')).toHaveCount(0);
 });
+test('extension lab presents unique recovery and ambiguous refusal using the same field scanner',async({page:p})=>{
+  await p.goto(new URL('lab.html',url).href);
+  for(const script of ['core.js','page.js']) await p.addScriptTag({path:'app/'+script});
+  const before=await p.evaluate(()=>GSPage.dispatch('scan').find(f=>f.id==='mail'));
+  await click(p,'New ID');
+  expect(await p.evaluate(s=>GS.match(s,GSPage.dispatch('scan')).recovered,before)).toBe(true);
+  await click(p,'Two labels');
+  expect(await p.evaluate(s=>GS.match(s,GSPage.dispatch('scan')).error,before)).toBe('Ambiguous field');
+});

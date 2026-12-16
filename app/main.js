@@ -285,6 +285,7 @@ async function execute(plan,index) {
       $('studio').before($('log'));
       $('heading').textContent='Practice run';
       $('practice').style.pointerEvents='none';
+      for (const el of $('practice').elements) el.tabIndex=-1;
       $('log').scrollIntoView({block:'nearest'});
     }
     for(let n=0;n<r.total;n++){
@@ -309,6 +310,7 @@ async function execute(plan,index) {
     $('recipe').disabled=false;
     $('studio').classList.remove('running');
     $('practice').style.pointerEvents='';
+    for (const el of $('practice').elements) el.removeAttribute('tabindex');
     if (remote) {
       show('studio');
       notice(r.error || ('Filled row '+(index+1)+'. Verify the page before you submit it. No submit was clicked.'),!!r.error);
@@ -340,6 +342,7 @@ on('help',()=>modal('Using GhostShift',
   '<li><b>Map.</b> In Data, edit CSV or import a file. Assign a column to each step. Save the workflow separately to reuse it.</li>'+
   '<li><b>Review.</b> Check every row against the current form. Ambiguous fields and unsupported values stop the run. Changing a field ID can be recovered if the label and name still agree.</li>'+
   '<li><b>Run.</b> The demo replays rows locally. Install the Chrome extension and click its toolbar icon on a permitted form to fill one reviewed row at a time.</li></ol>'+
+  '<p><a href="lab.html" target="_blank" rel="noopener">Try the extension lab →</a></p>'+
   '<p>Use ordinary non-sensitive fields only. No passwords, payment details or private records. Connected sites can read and save anything you fill. No automatic submission. Closing this window discards your work.</p>',[['Got it',null,true]]));
 guard(async()=>{
   if (remote) {
