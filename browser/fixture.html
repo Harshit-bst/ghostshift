@@ -1,11 +1,15 @@
-<!doctype html><meta charset="utf-8"><title>GhostShift test page</title>
-<form onsubmit="event.preventDefault(); document.title='Submitted'">
-<label for="full">Full name</label><input id="full" name="person" required>
-<label for="contact">Work email</label><input id="contact" type="email">
-<label for="opt">Badge</label><input type="checkbox" id="opt">
-<label for="notes">Notes</label><textarea id="notes"></textarea>
-<input id="hidden" hidden><input id="immutable" readonly>
-<input id="gone" disabled>
-<button>Submit</button>
+<!doctype html><meta charset="utf-8" /><title>GhostShift test page</title>
+<form
+  onsubmit="
+    event.preventDefault();
+    document.title = 'Submitted';
+  "
+>
+  <label for="full">Full name</label><input id="full" name="person" required />
+  <label for="contact">Work email</label><input id="contact" type="email" />
+  <label for="opt">Badge</label><input type="checkbox" id="opt" /> <label for="notes">Notes</label
+  ><textarea id="notes"></textarea> <input id="hidden" hidden /><input id="immutable" readonly />
+  <input id="gone" disabled />
+  <button>Submit</button>
 </form>
-<form><input id="login"><input type="password" id="pw"></form>
+<form><input id="login" /><input type="password" id="pw" /></form>

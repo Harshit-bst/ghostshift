@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "description": "Record ordinary form fields, rehearse a CSV and fill one reviewed row at a time. No automatic submissions.",
   "permissions": ["activeTab", "scripting"],
-  "action": {"default_title": "Start GhostShift on this form"},
-  "background": {"service_worker": "worker.js"},
+  "action": { "default_title": "Start GhostShift on this form" },
+  "background": { "service_worker": "worker.js" },
   "options_page": "index.html"
 }

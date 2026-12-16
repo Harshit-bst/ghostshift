@@ -1,83 +1,213 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light">
-<title>GhostShift · Workflow studio</title>
-<link rel="icon" href="ghost.svg"><link rel="stylesheet" href="style.css">
-<script defer src="icons.js"></script><script defer src="core.js"></script>
-<script defer src="page.js"></script><script defer src="main.js"></script>
-</head>
-<body>
-<svg id="icons" aria-hidden="true" width="0" height="0"></svg>
-<header><div class="wrap bar">
-  <div class="brand"><img src="ghost.svg" alt="" width="34">GhostShift</div>
-  <nav aria-label="Workspace">
-    <button data-view="studio" aria-current="page"><i data-i="workflow"></i>Workflow</button>
-    <button data-view="data"><i data-i="table-2"></i>Data <span id="total"></span></button>
-    <button data-view="log"><i data-i="history"></i>Run log</button>
-  </nav>
-  <div class="end"><span class="privacy"><i data-i="shield-check"></i>Local session</span><button id="help"><i data-i="circle-help"></i>Guide</button></div>
-</div></header>
-<main class="wrap">
-  <div class="title"><div><div id="mode" class="eyebrow">Practice workspace</div><h1 id="heading">New hire onboarding</h1></div>
-    <div class="group"><button id="recipe"><i data-i="folder-open"></i>Workflow file</button><button id="review" class="primary"><i data-i="play"></i>Review run</button></div>
-  </div>
-  <div id="notice" role="status" hidden></div>
-  <section id="studio" class="grid">
-    <article class="card" id="left">
-      <div class="line cap"><h2><i data-i="panels-top-left"></i><span id="target">Practice form</span></h2><span class="pill" id="targetState">Sandbox</span></div>
-      <div id="demo">
-        <div class="banner">
-          <div class="company"><span class="spark">✳</span> Nova</div>
-          <strong>Add a team member</strong>
-          <svg class="art" aria-hidden="true" viewBox="0 0 220 121" fill="none">
-            <path d="M10 99C76 122 84 22 142 39S137 126 206 86" stroke="#aca2f7" stroke-width="1.6" stroke-dasharray="4 5"/>
-            <g transform="rotate(12 148 83)"><rect x="109" y="29" width="90" height="106" rx="12" fill="#a99afa"/><path d="M119 49h60m-60 13h60" stroke="#ddd7ff" stroke-width="5"/></g>
-            <g transform="rotate(-12 116 80)"><rect x="64" y="17" width="94" height="116" rx="12" fill="#fff" stroke="#cfc6ff" stroke-width="2"/><rect x="98" y="24" width="25" height="5" rx="2.5" fill="#c8c2ea"/><circle cx="111" cy="62" r="24" fill="#ede9ff"/><circle cx="111" cy="56" r="10" fill="#7960ef"/><path d="M93 78Q111 53 129 78Q111 95 93 78" fill="#7960ef"/><path d="M87 98h48m-39 11h30" stroke="#c4b7ff" stroke-width="5" stroke-linecap="round"/></g>
-            <circle cx="163" cy="88" r="19" fill="#34bd9b" stroke="white" stroke-width="3"/><path d="m155 88 6 6 11-12" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-            <path fill="#7859ee" d="M40 34q0 13 13 13-13 0-13 13 0-13-13-13 13 0 13-13M195 12q0 9 9 9-9 0-9 9 0-9-9-9 9 0 9-9"/>
-          </svg>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>GhostShift · Workflow studio</title>
+    <link rel="icon" href="ghost.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="icons.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="page.js"></script>
+    <script defer src="main.js"></script>
+  </head>
+  <body>
+    <svg id="icons" aria-hidden="true" width="0" height="0"></svg>
+    <header>
+      <div class="wrap bar">
+        <div class="brand"><img src="ghost.svg" alt="" width="34" />GhostShift</div>
+        <nav aria-label="Workspace">
+          <button data-view="studio" aria-current="page"><i data-i="workflow"></i>Workflow</button>
+          <button data-view="data"><i data-i="table-2"></i>Data <span id="total"></span></button>
+          <button data-view="log"><i data-i="history"></i>Run log</button>
+        </nav>
+        <div class="end">
+          <span class="privacy"><i data-i="shield-check"></i>Local session</span
+          ><button id="help"><i data-i="circle-help"></i>Guide</button>
         </div>
-        <form id="practice" autocomplete="off">
-          <div><label for="full">Full name</label><input id="full" name="fullName" required maxlength="70" placeholder="Name"></div>
-          <div><label for="email">Work email</label><input type="email" id="email" name="email" required placeholder="name@example.test"></div>
-          <div class="pair">
-            <div><label for="dept">Department</label><select id="dept" name="team" required><option value="">Choose team</option><option>Engineering</option><option>Design</option><option>Marketing</option><option>Operations</option><option>Support</option></select></div>
-            <div><label for="location">Location</label><select id="location" name="office" required><option value="">Choose office</option><option>Bengaluru</option><option>Mumbai</option><option>Pune</option><option>Remote</option></select></div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="title">
+        <div>
+          <div id="mode" class="eyebrow">Practice workspace</div>
+          <h1 id="heading">New hire onboarding</h1>
+        </div>
+        <div class="group">
+          <button id="recipe"><i data-i="folder-open"></i>Workflow file</button
+          ><button id="review" class="primary"><i data-i="play"></i>Review run</button>
+        </div>
+      </div>
+      <div id="notice" role="status" hidden></div>
+      <section id="studio" class="grid">
+        <article class="card" id="left">
+          <div class="line cap">
+            <h2><i data-i="panels-top-left"></i><span id="target">Practice form</span></h2>
+            <span class="pill" id="targetState">Sandbox</span>
           </div>
-          <div><label for="start">Start date</label><input type="date" id="start" required name="start"></div>
-        </form>
-        <div class="foot"><label class="toggle"><input type="checkbox" id="drift">Simulate changed field ID</label><button class="plain" id="reset">Reset demo</button></div>
+          <div id="demo">
+            <div class="banner">
+              <div class="company"><span class="spark">✳</span> Nova</div>
+              <strong>Add a team member</strong>
+              <svg class="art" aria-hidden="true" viewBox="0 0 220 121" fill="none">
+                <path
+                  d="M10 99C76 122 84 22 142 39S137 126 206 86"
+                  stroke="#aca2f7"
+                  stroke-width="1.6"
+                  stroke-dasharray="4 5"
+                />
+                <g transform="rotate(12 148 83)">
+                  <rect x="109" y="29" width="90" height="106" rx="12" fill="#a99afa" />
+                  <path d="M119 49h60m-60 13h60" stroke="#ddd7ff" stroke-width="5" />
+                </g>
+                <g transform="rotate(-12 116 80)">
+                  <rect
+                    x="64"
+                    y="17"
+                    width="94"
+                    height="116"
+                    rx="12"
+                    fill="#fff"
+                    stroke="#cfc6ff"
+                    stroke-width="2"
+                  />
+                  <rect x="98" y="24" width="25" height="5" rx="2.5" fill="#c8c2ea" />
+                  <circle cx="111" cy="62" r="24" fill="#ede9ff" />
+                  <circle cx="111" cy="56" r="10" fill="#7960ef" />
+                  <path d="M93 78Q111 53 129 78Q111 95 93 78" fill="#7960ef" />
+                  <path
+                    d="M87 98h48m-39 11h30"
+                    stroke="#c4b7ff"
+                    stroke-width="5"
+                    stroke-linecap="round"
+                  />
+                </g>
+                <circle cx="163" cy="88" r="19" fill="#34bd9b" stroke="white" stroke-width="3" />
+                <path
+                  d="m155 88 6 6 11-12"
+                  stroke="white"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  fill="#7859ee"
+                  d="M40 34q0 13 13 13-13 0-13 13 0-13-13-13 13 0 13-13M195 12q0 9 9 9-9 0-9 9 0-9-9-9 9 0 9-9"
+                />
+              </svg>
+            </div>
+            <form id="practice" autocomplete="off">
+              <div>
+                <label for="full">Full name</label
+                ><input id="full" name="fullName" required maxlength="70" placeholder="Name" />
+              </div>
+              <div>
+                <label for="email">Work email</label
+                ><input type="email" id="email" name="email" required placeholder="name@example.test" />
+              </div>
+              <div class="pair">
+                <div>
+                  <label for="dept">Department</label
+                  ><select id="dept" name="team" required>
+                    <option value="">Choose team</option>
+                    <option>Engineering</option>
+                    <option>Design</option>
+                    <option>Marketing</option>
+                    <option>Operations</option>
+                    <option>Support</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="location">Location</label
+                  ><select id="location" name="office" required>
+                    <option value="">Choose office</option>
+                    <option>Bengaluru</option>
+                    <option>Mumbai</option>
+                    <option>Pune</option>
+                    <option>Remote</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label for="start">Start date</label
+                ><input type="date" id="start" required name="start" />
+              </div>
+            </form>
+            <div class="foot">
+              <label class="toggle"><input type="checkbox" id="drift" />Simulate changed field ID</label
+              ><button class="plain" id="reset">Reset demo</button>
+            </div>
+          </div>
+          <div id="attached" class="pad" hidden>
+            <h3>Connected fields</h3>
+            <p>
+              Return to the original tab to demonstrate. Only visible, supported controls appear here.
+            </p>
+            <div id="fields"></div>
+            <button id="refresh"><i data-i="rotate-ccw"></i>Refresh fields</button>
+          </div>
+        </article>
+        <article class="card flow">
+          <div class="line cap">
+            <h2><i data-i="layers"></i>Workflow steps <small id="count"></small></h2>
+            <button id="record"><span class="red"></span><span id="recText">Record new</span></button>
+          </div>
+          <div class="pad stack">
+            <div id="instruction"></div>
+            <div class="line colnames"><span>Form field</span><span>Data column</span></div>
+            <div id="steps"></div>
+            <button id="add"><i data-i="plus"></i>Add field</button>
+            <div class="summary">
+              <i data-i="file-spreadsheet"></i>
+              <div><b id="dataset"></b><small id="sub"></small></div>
+              <button class="plain" id="editData">Edit data<i data-i="arrow-right"></i></button>
+            </div>
+          </div>
+        </article>
+      </section>
+      <section id="data" class="card" hidden>
+        <div class="line cap">
+          <h2><i data-i="table-2"></i>Input rows</h2>
+          <div class="group">
+            <button id="template">Sample CSV</button><button id="edit">Edit CSV</button
+            ><button id="upload" class="primary">Import CSV</button>
+          </div>
+        </div>
+        <p class="caption" id="tableInfo"></p>
+        <div class="scroll" id="table"></div>
+      </section>
+      <section id="log" class="card" hidden>
+        <div class="line cap">
+          <h2><i data-i="history"></i>Latest run</h2>
+          <button id="report"><i data-i="download"></i>Save report</button>
+        </div>
+        <div class="pad" id="results"></div>
+      </section>
+      <footer>
+        <span id="hint"></span
+        ><a
+          id="get"
+          href="https://github.com/Harshit-bst/ghostshift/releases/latest"
+          target="_blank"
+          rel="noopener noreferrer"
+          ><i data-i="download"></i>Get Chrome extension</a
+        >
+      </footer>
+    </main>
+    <dialog id="dialog" aria-labelledby="dialogTitle">
+      <div class="line cap">
+        <h2 id="dialogTitle"></h2>
+        <button aria-label="Close" class="icon" id="close"><i data-i="x"></i></button>
       </div>
-      <div id="attached" class="pad" hidden>
-        <h3>Connected fields</h3><p>Return to the original tab to demonstrate. Only visible, supported controls appear here.</p>
-        <div id="fields"></div><button id="refresh"><i data-i="rotate-ccw"></i>Refresh fields</button>
-      </div>
-    </article>
-    <article class="card flow">
-      <div class="line cap"><h2><i data-i="layers"></i>Workflow steps <small id="count"></small></h2>
-        <button id="record"><span class="red"></span><span id="recText">Record new</span></button>
-      </div>
-      <div class="pad stack">
-        <div id="instruction"></div>
-        <div class="line colnames"><span>Form field</span><span>Data column</span></div>
-        <div id="steps"></div>
-        <button id="add"><i data-i="plus"></i>Add field</button>
-        <div class="summary"><i data-i="file-spreadsheet"></i><div><b id="dataset"></b><small id="sub"></small></div><button class="plain" id="editData">Edit data<i data-i="arrow-right"></i></button></div>
-      </div>
-    </article>
-  </section>
-  <section id="data" class="card" hidden>
-    <div class="line cap"><h2><i data-i="table-2"></i>Input rows</h2><div class="group"><button id="template">Sample CSV</button><button id="edit">Edit CSV</button><button id="upload" class="primary">Import CSV</button></div></div>
-    <p class="caption" id="tableInfo"></p><div class="scroll" id="table"></div>
-  </section>
-  <section id="log" class="card" hidden>
-    <div class="line cap"><h2><i data-i="history"></i>Latest run</h2><button id="report"><i data-i="download"></i>Save report</button></div>
-    <div class="pad" id="results"></div>
-  </section>
-  <footer><span id="hint"></span><a id="get" href="https://github.com/Harshit-bst/ghostshift/releases/latest" target="_blank" rel="noopener noreferrer"><i data-i="download"></i>Get Chrome extension</a></footer>
-</main>
-<dialog id="dialog" aria-labelledby="dialogTitle"><div class="line cap"><h2 id="dialogTitle"></h2><button aria-label="Close" class="icon" id="close"><i data-i="x"></i></button></div><div id="body" class="pad"></div><div id="actions"></div></dialog>
-<input type="file" id="csvFile" accept=".csv,text/csv" hidden><input type="file" id="flowFile" accept=".json,application/json" hidden>
-</body></html>
+      <div id="body" class="pad"></div>
+      <div id="actions"></div>
+    </dialog>
+    <input type="file" id="csvFile" accept=".csv,text/csv" hidden /><input
+      type="file"
+      id="flowFile"
+      accept=".json,application/json"
+      hidden
+    />
+  </body>
+</html>
