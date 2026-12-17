@@ -13,7 +13,7 @@ Extract the ZIP first. Open index.html in current desktop Chrome or Chromium. No
 ## Extension mode
 
 1. In desktop Chrome, open chrome://extensions and turn on Developer mode. Choose **Load unpacked** and select the extracted folder containing manifest.json (or app/ in a source checkout).
-2. Open https://harshit-bst.github.io/ghostshift/lab.html or an ordinary HTTPS form you are authorized to fill. Click GhostShift from Chrome's extensions menu. Keep the new window and the original page open together.
+2. Open https://harshitagarwal996.github.io/ghostshift/lab.html or an ordinary HTTPS form you are authorized to fill. Click GhostShift from Chrome's extensions menu. Keep the new window and the original page open together.
 3. Choose **Record new** in GhostShift. On the original page, change the controls to demonstrate. Stop in GhostShift. Only field identities are recorded. Alternatively use **Add field**. Recording ends after five minutes.
 4. Import a CSV in Data. For the lab use **Sample CSV** then import that file. Check mappings, select **Review run**, choose one row, inspect the destinations and values, acknowledge, then select **Fill row**. Check the original page yourself. Repeat for the next row. If the page reloads, reopen the extension and load your saved recipe and CSV.
 5. Never use sensitive data. The destination can read, transmit or autosave filled values. This tool never clicks Submit. It cannot undo a website's side effects. Save work before closing. Remove the extension at chrome://extensions when done.

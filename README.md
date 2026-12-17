@@ -2,7 +2,7 @@
 
 **Show a form once. Rehearse the whole spreadsheet. Approve a row before it leaves your window.**
 
-[Open the studio](https://harshit-bst.github.io/ghostshift/) · [Get the offline ZIP](https://github.com/Harshit-bst/ghostshift/releases/latest) · [Try the extension lab](https://harshit-bst.github.io/ghostshift/lab.html) · [Setup guide](docs/START.md) · [Test runs](https://github.com/Harshit-bst/ghostshift/actions/workflows/check.yml)
+[Open the studio](https://harshitagarwal996.github.io/ghostshift/) · [Get the offline ZIP](https://github.com/harshitagarwal996/ghostshift/releases/latest) · [Try the extension lab](https://harshitagarwal996.github.io/ghostshift/lab.html) · [Setup guide](docs/START.md) · [Test runs](https://github.com/harshitagarwal996/ghostshift/actions/workflows/check.yml)
 
 An operations coordinator has 100 rows to enter into a portal with no import button. A column can easily slip into the wrong box, especially when the portal changes. GhostShift learns the fields from a demonstration and checks the entire table before filling. You can take the mapping to another session without carrying the input values in the workflow file.
 
@@ -13,7 +13,7 @@ An operations coordinator has 100 rows to enter into a portal with no import but
 1. In the studio, switch on **Simulate changed field ID**. Choose **Review run**. The email field has a new identifier, but its unique label and name still match. Preview row 100.
 2. Choose **Run 100 rows**. Pause and resume, then download the report. The practice form runs entirely in the browser. No accounts are created.
 3. Record a different sequence. Use **Data → Edit CSV** to introduce a malformed email in the last row. Review blocks the batch before the first write.
-4. In the Chrome extension, try [the lab](https://harshit-bst.github.io/ghostshift/lab.html). Record the original email control, then switch to **Two labels**. GhostShift refuses to guess. The lab also lets you change the page between review and fill.
+4. In the Chrome extension, try [the lab](https://harshitagarwal996.github.io/ghostshift/lab.html). Record the original email control, then switch to **Two labels**. GhostShift refuses to guess. The lab also lets you change the page between review and fill.
 
 | Review the rematch | Watch a paused run |
 | --- | --- |
@@ -23,7 +23,7 @@ An operations coordinator has 100 rows to enter into a portal with no import but
 
 | | Offline studio | Chrome companion |
 | --- | --- | --- |
-| Start | Extract the [release](https://github.com/Harshit-bst/ghostshift/releases/latest) and open index.html | Load the extracted folder at chrome://extensions using Developer mode |
+| Start | Extract the [release](https://github.com/harshitagarwal996/ghostshift/releases/latest) and open index.html | Load the extracted folder at chrome://extensions using Developer mode |
 | Destination | Built-in practice form | The page where you click the toolbar icon |
 | Run | Up to 500 practice rows, with pause and stop | One explicitly reviewed row per fill |
 | Submission | None | The user handles submission on the target site |
